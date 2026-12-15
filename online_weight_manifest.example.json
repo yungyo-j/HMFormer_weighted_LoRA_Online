@@ -1,0 +1,50 @@
+{
+  "_note": "EXAMPLE ONLY. Replace target_csv and checkpoint_by_seed with ACTUAL server paths from weight_results/**/branch_weights.csv. These example model hyperparameters assume --ks 4 --patch_size 16 --stride 8; use exact pretrained settings for each source.",
+  "jobs": [
+    {
+      "id": "ETTh1_to_ETTh2", "source_dataset": "ETTh1", "target_dataset": "ETTh2",
+      "target_csv": "../dataset/ETTh2.csv", "data_kind": "ett_h", "target_column": "OT",
+      "seeds": [42, 30, 2021], "checkpoint_by_seed": {
+        "42": "REPLACE/ETTh1/seed_42/checkpoint.pth", "30": "REPLACE/ETTh1/seed_30/checkpoint.pth", "2021": "REPLACE/ETTh1/seed_2021/checkpoint.pth"
+      },
+      "model": {"seq_len":512,"label_len":48,"pred_len":96,"d_model":32,"d_ff":64,"n_heads":4,"e_layers":3,"gpt_layers":3,"fusion":4,"patch_size":16,"stride":8,"dropout":0.2,"branch_weight":"nonneg","branch_weight_init":"k2","freq":"h"},
+      "window_size":720,"update_steps":24,"batch_size":128,"train_epochs":5,"learning_rate":0.0001,"branch_weight_lr":0.01,"num_workers":0
+    },
+    {
+      "id": "ETTm1_to_ETTm2", "source_dataset": "ETTm1", "target_dataset": "ETTm2",
+      "target_csv": "../dataset/ETTm2.csv", "data_kind": "ett_m", "target_column": "OT",
+      "seeds": [42, 30, 2021], "checkpoint_by_seed": {
+        "42": "REPLACE/ETTm1/seed_42/checkpoint.pth", "30": "REPLACE/ETTm1/seed_30/checkpoint.pth", "2021": "REPLACE/ETTm1/seed_2021/checkpoint.pth"
+      },
+      "model": {"seq_len":512,"label_len":48,"pred_len":96,"d_model":32,"d_ff":64,"n_heads":4,"e_layers":3,"gpt_layers":3,"fusion":4,"patch_size":16,"stride":8,"dropout":0.2,"branch_weight":"nonneg","branch_weight_init":"k2","freq":"h"},
+      "window_size":2880,"update_steps":96,"batch_size":128,"train_epochs":5,"learning_rate":0.0001,"branch_weight_lr":0.01,"num_workers":0
+    },
+    {
+      "id": "ETTh1_to_ETTm1", "source_dataset": "ETTh1", "target_dataset": "ETTm1",
+      "target_csv": "../dataset/ETTm1.csv", "data_kind": "ett_m", "target_column": "OT",
+      "seeds": [42, 30, 2021], "checkpoint_by_seed": {
+        "42": "REPLACE/ETTh1/seed_42/checkpoint.pth", "30": "REPLACE/ETTh1/seed_30/checkpoint.pth", "2021": "REPLACE/ETTh1/seed_2021/checkpoint.pth"
+      },
+      "model": {"seq_len":512,"label_len":48,"pred_len":96,"d_model":32,"d_ff":64,"n_heads":4,"e_layers":3,"gpt_layers":3,"fusion":4,"patch_size":16,"stride":8,"dropout":0.2,"branch_weight":"nonneg","branch_weight_init":"k2","freq":"h"},
+      "window_size":2880,"update_steps":96,"batch_size":128,"train_epochs":5,"learning_rate":0.0001,"branch_weight_lr":0.01,"num_workers":0
+    },
+    {
+      "id": "ETTh2_to_ETTm2", "source_dataset": "ETTh2", "target_dataset": "ETTm2",
+      "target_csv": "../dataset/ETTm2.csv", "data_kind": "ett_m", "target_column": "OT",
+      "seeds": [42, 30, 2021], "checkpoint_by_seed": {
+        "42": "REPLACE/ETTh2/seed_42/checkpoint.pth", "30": "REPLACE/ETTh2/seed_30/checkpoint.pth", "2021": "REPLACE/ETTh2/seed_2021/checkpoint.pth"
+      },
+      "model": {"seq_len":512,"label_len":48,"pred_len":96,"d_model":32,"d_ff":64,"n_heads":4,"e_layers":3,"gpt_layers":3,"fusion":4,"patch_size":16,"stride":8,"dropout":0.2,"branch_weight":"nonneg","branch_weight_init":"k2","freq":"h"},
+      "window_size":2880,"update_steps":96,"batch_size":128,"train_epochs":5,"learning_rate":0.0001,"branch_weight_lr":0.01,"num_workers":0
+    },
+    {
+      "id": "ECL_to_Traffic", "source_dataset": "ECL", "target_dataset": "Traffic",
+      "target_csv": "../dataset/traffic.csv", "data_kind": "custom", "target_column": "__last__",
+      "seeds": [42, 30, 2021], "checkpoint_by_seed": {
+        "42": "REPLACE/ECL/seed_42/checkpoint.pth", "30": "REPLACE/ECL/seed_30/checkpoint.pth", "2021": "REPLACE/ECL/seed_2021/checkpoint.pth"
+      },
+      "model": {"seq_len":512,"label_len":48,"pred_len":96,"d_model":64,"d_ff":128,"n_heads":8,"e_layers":3,"gpt_layers":3,"fusion":4,"patch_size":16,"stride":8,"dropout":0.2,"branch_weight":"nonneg","branch_weight_init":"k2","freq":"h"},
+      "window_size":720,"update_steps":24,"batch_size":128,"train_epochs":5,"learning_rate":0.0001,"branch_weight_lr":0.01,"num_workers":0
+    }
+  ]
+}
